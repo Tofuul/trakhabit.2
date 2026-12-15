@@ -1,5 +1,5 @@
 // Change ce numéro à chaque mise à jour de tes fichiers pour forcer le rafraîchissement du cache
-const CACHE = "habitudes-v4";
+const CACHE = "habitudes-v5";
 const ASSETS = [
   "./",
   "index.html",

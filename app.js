@@ -739,8 +739,10 @@
   setInterval(pomoTick, 250);
 
   /* ---------- Compte Supabase : connexion, synchronisation, amis ---------- */
-  const sb = window.supabase && window.SUPABASE_URL && window.SUPABASE_KEY && !/VOTRE/.test(window.SUPABASE_URL)
-    ? window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_KEY) : null;
+  // On ne garde que l’adresse du projet (sans /rest/v1/ ni slash final), même si elle a été collée avec
+  const sbUrl = (() => { try { return new URL(window.SUPABASE_URL).origin; } catch (e) { return ""; } })();
+  const sb = window.supabase && sbUrl && window.SUPABASE_KEY && !/VOTRE/.test(window.SUPABASE_URL)
+    ? window.supabase.createClient(sbUrl, window.SUPABASE_KEY.trim()) : null;
   let user = null, me = "", syncMsg = "", pushTimer = null;
   let fr = null, frLoading = false, frQ = "", frRes = [], frMsg = "";
   const hm = () => new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
